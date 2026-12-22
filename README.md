@@ -184,6 +184,14 @@ You can now interact with the Medical Chatbot.
 | `GROQ_API_KEY` | API key used to access the Groq LLM service |
 | `FLASK_SECRET_KEY` | Secret key used for Flask session management |
 
+To generate a secure Flask secret key, run the following command in your terminal:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Copy the generated value and use it as your `FLASK_SECRET_KEY` in the `.env` file.
+
 ## 🤖 Models Used
 
 **LLM:** `openai/gpt-oss-120b` through Groq API.
