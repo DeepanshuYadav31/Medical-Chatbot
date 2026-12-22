@@ -203,11 +203,10 @@ This chatbot is developed for educational and informational purposes only.
 
 ## 🔮 Future Improvements
 
-- Deploy the chatbot to a cloud hosting platform.
-- Expand the medical knowledge base with additional reliable documents.
-- Improve response accuracy and retrieval quality.
-- Add source references for retrieved information.
+- Improve deployment reliability and application performance.
 - Implement persistent conversation history.
+- Expand the medical knowledge base with additional reliable documents.
+- Add source references for retrieved information.
 
 ## 👨‍💻 Author
 
