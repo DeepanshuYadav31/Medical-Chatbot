@@ -12,8 +12,13 @@ from src.prompt import system_prompt
 import os
 from langchain_core.chat_history import InMemoryChatMessageHistory
 from langchain_core.runnables.history import RunnableWithMessageHistory
+from pathlib import Path
 
 app = Flask(__name__)
+
+# Project directory
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = BASE_DIR / "chroma_db"
 
 # Load environment variables
 load_dotenv()
@@ -21,12 +26,12 @@ load_dotenv()
 app.secret_key = os.getenv("FLASK_SECRET_KEY")
 
 if not app.secret_key:
-    raise ValueError("FLASK_SECRET_KEY is missing from .env file")
+    raise ValueError("FLASK_SECRET_KEY is missing")
 
 groq_api_key = os.getenv("GROQ_API_KEY")
 
 if not groq_api_key:
-    raise ValueError("GROQ_API_KEY is missing from .env file")
+    raise ValueError("GROQ_API_KEY is missing")
 
 
 # =====================================
@@ -43,8 +48,13 @@ embeddings = download_embeddings()
 vector_store = Chroma(
     collection_name="medical_documents",
     embedding_function=embeddings,
-    persist_directory="./chroma_db"
+    persist_directory=str(DB_PATH)
 )
+
+if vector_store._collection.count() == 0:
+    raise RuntimeError(
+        "ChromaDB is empty. Please build the vector database first."
+    )
 
 retriever = vector_store.as_retriever(
     search_type="similarity",
