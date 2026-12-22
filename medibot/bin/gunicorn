@@ -1,6 +1,0 @@
-#!/Users/deepanshu10/Desktop/Medical-Chatbot/medibot/bin/python
-import sys
-from gunicorn.app.wsgiapp import run
-if __name__ == '__main__':
-    sys.argv[0] = sys.argv[0].removesuffix('.exe')
-    sys.exit(run())
