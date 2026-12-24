@@ -16,6 +16,17 @@ Try the deployed chatbot here:
 
 The Streamlit application is hosted on Streamlit Community Cloud.
 
+## 📸 Screenshots
+
+### Chatbot Homepage
+![Medical Chatbot Homepage](screenshots/homepage.png)
+
+### Medical Question and Answer
+![Medical Chatbot Response](screenshots/medical-response.png)
+
+### Follow-up Conversation
+![Medical Chatbot Follow-up](screenshots/follow-up.png)
+
 ## 🚀 Features
 
 - **AI-Powered Conversations:** Ask medical and healthcare-related questions in natural language.
