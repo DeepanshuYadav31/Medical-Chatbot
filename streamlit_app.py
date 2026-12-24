@@ -85,7 +85,17 @@ def load_rag_pipeline():
         if not text_chunks:
             raise RuntimeError("No text chunks were generated from the PDF.")
 
-        vector_store.add_documents(documents=text_chunks)
+        batch_size = 500
+
+        for i in range(0, len(text_chunks), batch_size):
+            batch = text_chunks[i:i + batch_size]
+
+            vector_store.add_documents(documents=batch)
+
+            print(
+                f"Added {min(i + batch_size, len(text_chunks))}"
+                f" / {len(text_chunks)} chunks"
+            )
 
         print("Documents successfully added to ChromaDB!")
 
