@@ -225,3 +225,5 @@ __marimo__/
 # Project-specific generated files
 chroma_db/
 medibot/
+.DS_Store
+.streamlit/
