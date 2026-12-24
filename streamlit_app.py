@@ -2,7 +2,7 @@
 import os
 import uuid
 from pathlib import Path
-
+import logging
 import streamlit as st
 from dotenv import load_dotenv
 
@@ -15,7 +15,12 @@ from langchain_core.runnables.history import RunnableWithMessageHistory
 from langchain_chroma import Chroma
 from langchain_groq import ChatGroq
 
-from src.helper import download_embeddings
+from src.helper import (
+    download_embeddings,
+    load_pdf_files,
+    filter_to_minimal_docs,
+    text_split
+)
 from src.prompt import system_prompt
 
 
@@ -56,11 +61,10 @@ def load_rag_pipeline():
 
     BASE_DIR = Path(__file__).resolve().parent
     DB_PATH = BASE_DIR / "chroma_db"
+    DATA_PATH = BASE_DIR / "data"
 
-    # Load embeddings
     embeddings = download_embeddings()
 
-    # Connect ChromaDB
     vector_store = Chroma(
         collection_name="medical_documents",
         embedding_function=embeddings,
@@ -68,9 +72,22 @@ def load_rag_pipeline():
     )
 
     if vector_store._collection.count() == 0:
-        raise RuntimeError(
-            "ChromaDB is empty. Please build the vector database first."
-        )
+        print("ChromaDB is empty. Processing PDF files...")
+
+        extracted_data = load_pdf_files(str(DATA_PATH))
+
+        if not extracted_data:
+            raise RuntimeError("No PDF documents found in the data folder.")
+
+        filter_data = filter_to_minimal_docs(extracted_data)
+        text_chunks = text_split(filter_data)
+
+        if not text_chunks:
+            raise RuntimeError("No text chunks were generated from the PDF.")
+
+        vector_store.add_documents(documents=text_chunks)
+
+        print("Documents successfully added to ChromaDB!")
 
     retriever = vector_store.as_retriever(
         search_type="similarity",
@@ -184,9 +201,10 @@ try:
     st.session_state.rag_store = store
 
 except Exception:
+    logging.exception("Error while initializing the chatbot")
     st.error(
         "Unable to initialize the chatbot. "
-        "Please check your database and environment configuration."
+        "Please check the application logs for details."
     )
     st.stop()
 
