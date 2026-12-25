@@ -14,7 +14,11 @@ Try the deployed chatbot here:
 
 **[Open Medical Chatbot](https://medical-chatbot-afkezrbxgkg6f7gdwfqgab.streamlit.app/)**
 
-The Streamlit application is hosted on Streamlit Community Cloud.
+**Note:** This project is hosted on Streamlit Community Cloud.
+Due to inactivity, the application may temporarily go to sleep.
+If you see a sleeping-page message, click
+"Yes, get this app back up!" and wait for the application to restart.
+
 
 ## 📸 Screenshots
 
